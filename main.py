@@ -15,9 +15,17 @@ LINE = (
 )
 
 
+def check_gate(line):
+    """Mirror the sealed gate: UTF-8 text, 1-200 chars, not only space."""
+    if not 1 <= len(line) <= 200:
+        raise ValueError("line length %d outside 1-200" % len(line))
+    if "\n" in line or not line.strip():
+        raise ValueError("line must be a single non-blank line")
+    line.encode("utf-8")
+
+
 def main():
-    assert 1 <= len(LINE) <= 200, len(LINE)
-    assert "\n" not in LINE and LINE.strip() == LINE
+    check_gate(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE + "\n")
